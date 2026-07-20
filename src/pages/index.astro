@@ -4,8 +4,8 @@
 import '../styles/apexlint.css';
 import GuidedTour from '../components/demo/GuidedTour.astro';
 import { GUIDED_TOURS } from '../data/guidedTours';
-const title = 'Apexlint — deterministic review for Apex, Flow, and n8n changes';
-const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 deterministic rules. No model call by design.';
+const title = 'Apexlint — review Apex, Flow, and n8n changes before they ship';
+const description = 'Fast, repeatable checks for Apex, Flow JSON, and n8n workflows. 16 fixed rules. No AI model in the loop.';
 ---
 <!doctype html>
 <html lang="en">
@@ -35,15 +35,15 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
         <span class="al-nav-badge">portfolio demo · live backend</span>
       </nav>
 
-      <h1 class="al-hook" id="al-h1">Deterministic review for Apex, Flow, and n8n changes.</h1>
-      <p class="al-hook-sub">16 deterministic rules · Apex / Flow JSON / n8n DSL · sub-50ms in-browser · no model call by design</p>
+      <h1 class="al-hook" id="al-h1">Catch risky Apex, Flow, and n8n changes before they ship.</h1>
+      <p class="al-hook-sub">16 fixed rules · Apex / Flow JSON / n8n workflows · results in under 50ms · no AI model required</p>
 
       <!-- Synthetic data banner -->
       <div class="al-banner" id="al-banner" role="status" aria-live="polite">
         <span class="al-banner-icon" aria-hidden="true">REAL</span>
         <p class="al-banner-text">
-          <strong>Real deterministic linting of the code you submit.</strong>
-          Samples lint instantly in your browser; <em>“Lint on server”</em> runs the same 16-rule engine on the live Cloudflare backend (<code>POST /apexlint/lint</code>). No LLM, no real org, no secrets. <em>The determinism is the point.</em>
+          <strong>Real checks on the code you submit — not a canned demo reel.</strong>
+          Samples lint instantly in your browser. <em>Lint on server</em> runs the same 16 rules on a live backend. No AI model, no connection to a real Salesforce org, no secrets.
         </p>
         <button class="al-banner-dismiss" id="al-banner-dismiss" aria-label="Dismiss banner">×</button>
       </div>
@@ -67,8 +67,8 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
         </div>
 
         <div class="al-actions" role="group" aria-label="Linter actions">
-          <button class="al-load-sample-btn al-btn-primary" id="al-lint-server" aria-label="Lint the current code on the live backend">⚡ Lint on server</button>
-          <button class="al-load-sample-btn" id="al-load-sample" aria-label="Load sample code">↺ Load sample</button>
+          <button class="al-load-sample-btn al-btn-primary" id="al-lint-server" aria-label="Check the current code on the live server">Check on server</button>
+          <button class="al-load-sample-btn" id="al-load-sample" aria-label="Reload the sample code">Reload sample</button>
         </div>
 
         <!-- Split pane: code ↔ findings -->
@@ -84,17 +84,17 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
               <!-- Rendered code lines -->
               <div class="al-code-lines" id="al-code-lines" role="group" aria-label="Source code with highlighted findings"></div>
               <!-- Paste strip: labeled so it reads as an input, not stray code -->
-              <div class="al-paste-label" aria-hidden="true">✎ paste / edit code — lints as you type</div>
+              <div class="al-paste-label" aria-hidden="true">Paste or edit code — checks update as you type</div>
               <textarea
                 id="al-code-textarea"
                 class="al-code-textarea"
-                aria-label="Source code — paste here to lint your own code"
+                aria-label="Source code — paste your own code here"
                 spellcheck="false"
                 autocorrect="off"
                 autocapitalize="off"
                 autocomplete="off"
                 data-gramm="false"
-                placeholder="Paste code here to lint it…"
+                placeholder="Paste code here to check it…"
               ></textarea>
             </div>
           </div>
@@ -112,7 +112,7 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
             </div>
             <div class="al-findings-list" id="al-findings-list" role="list" aria-label="Lint findings" aria-live="polite" aria-atomic="false">
               <!-- Findings rendered by app.ts -->
-              <div class="al-findings-empty">Loading…</div>
+              <div class="al-findings-empty">Loading sample…</div>
             </div>
           </div>
 
@@ -121,31 +121,31 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
 
       <!-- How it works — inspection placards -->
       <section class="al-how" aria-labelledby="al-how-h2">
-        <h2 class="al-how-h2" id="al-how-h2">Why deterministic rules, not an LLM</h2>
+        <h2 class="al-how-h2" id="al-how-h2">Why fixed rules, not an AI reviewer</h2>
         <div class="al-how-grid">
 
           <div class="al-how-card">
             <span class="al-how-card-no" aria-hidden="true">01</span>
-            <h3 class="al-how-card-title">Same input, byte-identical output</h3>
-            <p class="al-how-card-body">You don't put a non-deterministic black box on the production gate. Rules produce the same findings every run — CI-gateable, postmortem-citable.</p>
+            <h3 class="al-how-card-title">Same input, same findings every time</h3>
+            <p class="al-how-card-body">You can trust these checks in CI. The same code always produces the same findings — easy to cite in a review or postmortem.</p>
           </div>
 
           <div class="al-how-card">
             <span class="al-how-card-no" aria-hidden="true">02</span>
-            <h3 class="al-how-card-title">Sub-50ms, zero network</h3>
-            <p class="al-how-card-body">No model call, no spinner. The rule engine runs in your tab. Source code never leaves the browser. Nothing to leak.</p>
+            <h3 class="al-how-card-title">Under 50ms, right in your browser</h3>
+            <p class="al-how-card-body">No waiting on a model. Rules run in your tab, so your source stays on your machine unless you choose Check on server.</p>
           </div>
 
           <div class="al-how-card">
             <span class="al-how-card-no" aria-hidden="true">03</span>
-            <h3 class="al-how-card-title">Every finding cites a rule ID</h3>
-            <p class="al-how-card-body">AP-001 — not "the model said so." Each rule has a fixture pair (passing + failing) in the public repo. The claim is checkable.</p>
+            <h3 class="al-how-card-title">Every finding names a rule</h3>
+            <p class="al-how-card-body">You get a rule ID like AP-001 — not "the model said so." Each rule has passing and failing examples in the public repo.</p>
           </div>
 
           <div class="al-how-card">
             <span class="al-how-card-no" aria-hidden="true">04</span>
-            <h3 class="al-how-card-title">LLM for the fuzzy; rules for the gate</h3>
-            <p class="al-how-card-body">Reserve the LLM for explaining a finding, not deciding it. Knowing when not to use an AI is the architectural signal.</p>
+            <h3 class="al-how-card-title">Use AI to explain — rules to decide</h3>
+            <p class="al-how-card-body">Keep AI for explaining a finding if you want. Let fixed rules decide what blocks a merge.</p>
           </div>
 
         </div>
@@ -153,47 +153,47 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
 
       <!-- Comparison table -->
       <section class="al-compare" aria-labelledby="al-compare-h2">
-        <h2 class="al-compare-h2" id="al-compare-h2">LLM reviewer vs. deterministic rules</h2>
+        <h2 class="al-compare-h2" id="al-compare-h2">AI reviewer vs. fixed rules</h2>
         <div class="al-table-wrap">
-          <table class="al-table" aria-label="Comparison of LLM reviewer versus Apexlint deterministic rules">
+          <table class="al-table" aria-label="Comparison of AI reviewer versus Apexlint fixed rules">
             <thead>
               <tr>
                 <th aria-label="Row" aria-hidden="true">#</th>
                 <th>concern</th>
-                <th>LLM-as-reviewer</th>
-                <th>Apexlint (deterministic)</th>
+                <th>AI reviewer</th>
+                <th>Apexlint (fixed rules)</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td aria-hidden="true">1</td>
-                <td>determinism</td>
-                <td><span class="al-x">Same input, different findings run to run. Can't gate CI on it.</span></td>
-                <td><span class="al-check">Same input → byte-identical findings, every time. CI-gateable.</span></td>
+                <td>consistency</td>
+                <td><span class="al-x">Same input can get different findings each run. Hard to use as a merge gate.</span></td>
+                <td><span class="al-check">Same input always returns the same findings. Safe for CI.</span></td>
               </tr>
               <tr>
                 <td aria-hidden="true">2</td>
-                <td>latency</td>
-                <td><span class="al-x">1–5s per review, network round-trip.</span></td>
-                <td><span class="al-check">Sub-50ms, in-browser, no network.</span></td>
+                <td>speed</td>
+                <td><span class="al-x">Often 1–5 seconds per review, plus a network hop.</span></td>
+                <td><span class="al-check">Under 50ms in the browser, no network needed.</span></td>
               </tr>
               <tr>
                 <td aria-hidden="true">3</td>
-                <td>data_egress</td>
-                <td><span class="al-x">Source code leaves the building to a third party.</span></td>
-                <td><span class="al-check">Code never leaves the tab. Nothing to leak.</span></td>
+                <td>data privacy</td>
+                <td><span class="al-x">Source code may leave your machine to a third party.</span></td>
+                <td><span class="al-check">Browser checks keep code in the tab unless you choose the server path.</span></td>
               </tr>
               <tr>
                 <td aria-hidden="true">4</td>
-                <td>auditability</td>
-                <td><span class="al-x">"The model said so" — no rule to cite in a postmortem.</span></td>
-                <td><span class="al-check">Every finding cites a rule ID + fixture; reviewable in a public repo.</span></td>
+                <td>audit trail</td>
+                <td><span class="al-x">"The model said so" — nothing solid to cite later.</span></td>
+                <td><span class="al-check">Every finding cites a rule ID and public example cases.</span></td>
               </tr>
               <tr>
                 <td aria-hidden="true">5</td>
                 <td>cost</td>
-                <td><span class="al-x">Per-token, scales with codebase.</span></td>
-                <td><span class="al-check">Zero marginal cost.</span></td>
+                <td><span class="al-x">Per-token pricing that grows with codebase size.</span></td>
+                <td><span class="al-check">No per-run model bill.</span></td>
               </tr>
             </tbody>
           </table>
@@ -208,20 +208,20 @@ const description = 'Client-side linter for Apex, Flow JSON, and n8n DSL. 16 det
         </button>
         <div class="al-limits-body" id="al-limits-body" role="region" aria-label="Honest limits of Apexlint">
           <div class="al-limits-col">
-            <h3>Bounded rule pack, by design</h3>
+            <h3>A focused rule pack on purpose</h3>
             <ul>
-              <li>PMD's Apex ruleset has hundreds of rules. Apexlint ships 16 — the most common agent-generated failure modes.</li>
-              <li>A tight, auditable pack you can reason about beats a sprawling one nobody trusts.</li>
-              <li>Heuristic, not full AST. Rules use comment-strip + brace-depth + regex. Demonstrates the architecture, not production-grade coverage.</li>
-              <li>No execution-time analysis. Real governor consumption needs to run the code.</li>
+              <li>Full Apex suites can ship hundreds of rules. Apexlint ships 16 — the common failure modes AI-generated ops code hits.</li>
+              <li>A small pack you can understand beats a huge one nobody trusts.</li>
+              <li>Pattern-based checks, not a full language parser. Good enough to show the approach; not a full production scanner.</li>
+              <li>No runtime profiling. Catching true Salesforce governor use still needs the code to run.</li>
             </ul>
           </div>
           <div class="al-limits-col">
             <h3>Scope and honesty</h3>
             <ul>
-              <li>n8n DSL version-pinned to the v1.x workflow schema. Newer versions may rename fields.</li>
-              <li>No production org integration. The Metadata-API / n8n-REST connection layer needs a server-side OAuth flow — out of scope. The <code>/apexlint/lint</code> backend lints code you paste; it does not pull from your org.</li>
-              <li>Every rule and its fixture pair is in the public <code>apexlint-demo</code> repo, with a <code>node --test</code> suite — the claim is checkable, not asserted.</li>
+              <li>n8n checks target the common v1.x workflow shape. Newer n8n versions may rename fields.</li>
+              <li>No live org connection. Connecting Salesforce or n8n accounts needs sign-in work that is out of scope here. The server endpoint checks code you paste; it does not pull from your systems.</li>
+              <li>Every rule and its example cases live in the public <code>apexlint-demo</code> repo, covered by automated tests — the claim is checkable.</li>
             </ul>
           </div>
         </div>

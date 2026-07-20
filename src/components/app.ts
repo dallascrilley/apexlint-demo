@@ -38,7 +38,7 @@ async function init(): Promise<void> {
   } catch (err) {
     console.error('[apexlint] Failed to load samples:', err);
     const header = $('al-findings-header');
-    if (header) header.textContent = 'Failed to load samples — check console.';
+    if (header) header.textContent = 'Could not load sample code. Refresh the page and try again.';
     return;
   }
 
@@ -180,8 +180,9 @@ function lint(source: string): void {
   selectedFindingIdx = null;
   expandedFixes.clear();
   updateFindingsHeader(raw);
-  renderFindings();
+  // Clear first so auto-select in renderFindings can re-apply highlight.
   clearCodeHighlight();
+  renderFindings();
 }
 
 function sortFindings(findings: Finding[], key: SortKey): Finding[] {
@@ -229,7 +230,7 @@ function renderFindings(): void {
     const empty = document.createElement('div');
     empty.className = 'al-findings-empty';
     empty.setAttribute('role', 'status');
-    empty.textContent = 'Clean. No governor traps, no hardcoded ids, no silent catches. Paste your own to break it.';
+    empty.textContent = 'Clean — no issues found. Paste your own code to try a different sample.';
     list.innerHTML = '';
     list.appendChild(empty);
     return;
@@ -355,7 +356,7 @@ function rebuildFindingRows(): void {
     const empty = document.createElement('div');
     empty.className = 'al-findings-empty';
     empty.setAttribute('role', 'status');
-    empty.textContent = 'Clean. No governor traps, no hardcoded ids, no silent catches. Paste your own to break it.';
+    empty.textContent = 'Clean — no issues found. Paste your own code to try a different sample.';
     list.innerHTML = '';
     list.appendChild(empty);
     return;
@@ -549,12 +550,15 @@ function wireLintServer(): void {
   btn.addEventListener('click', async () => {
     const ta = codeTextarea();
     const source = ta ? ta.value : '';
-    if (!source.trim()) return;
+    const header = $('al-findings-header');
+    if (!source.trim()) {
+      if (header) header.textContent = 'Paste some code first, then run Lint on server.';
+      return;
+    }
 
     const original = btn.textContent;
     btn.disabled = true;
-    btn.textContent = '… linting on server';
-    const header = $('al-findings-header');
+    btn.textContent = 'Checking on server…';
 
     try {
       const findings = await lintOnServer(activeTab, source);
@@ -563,11 +567,18 @@ function wireLintServer(): void {
       selectedFindingIdx = null;
       expandedFixes.clear();
       updateFindingsHeader(findings);
-      renderFindings();
       clearCodeHighlight();
-      if (header) header.textContent += ' · via live backend';
+      renderFindings();
+      if (header) {
+        const base = header.textContent ?? '';
+        header.textContent = base.includes('via server') ? base : `${base} · via server`;
+      }
     } catch (err) {
-      if (header) header.textContent = err instanceof Error ? err.message : 'Server lint failed.';
+      if (header) {
+        header.textContent = err instanceof Error
+          ? `Server check failed: ${err.message}`
+          : 'Server check failed. Try again in a moment.';
+      }
     } finally {
       btn.disabled = false;
       btn.textContent = original;

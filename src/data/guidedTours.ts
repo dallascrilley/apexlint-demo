@@ -5,15 +5,15 @@ export const GUIDED_TOURS = {
     steps: [
       {
         label: 'Paste ops code',
-        body: 'Use Apex, Flow JSON, or n8n DSL. Samples are editable, so the lint surface behaves like a review gate, not a screenshot.',
+        body: 'Use Apex, Flow JSON, or an n8n workflow. Samples are editable, so this feels like a real review gate — not a screenshot.',
       },
       {
-        label: 'Run deterministic rules',
-        body: 'Lint on server executes the same 16-rule engine on the live backend. No model call decides whether production code is safe.',
+        label: 'Run the same rules locally or on the server',
+        body: 'Check on server runs the same 16 rules on a live backend. No AI model decides whether the code is safe to ship.',
       },
       {
         label: 'Trace every finding',
-        body: 'Each result cites a rule ID, line, severity, and fix direction, with public fixtures in the repo for passing and failing cases.',
+        body: 'Each result names a rule ID, line, severity, and fix direction, with public pass/fail examples in the repo.',
       },
     ],
   },
