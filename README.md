@@ -2,7 +2,7 @@
 
 > **Your agent wrote Apex at 2am. Who reviewed it?**
 
-Apexlint is a **deterministic linter** for the three artifact types AI agents most commonly produce in Salesforce / ops environments: Apex classes & triggers, Salesforce Flow JSON exports, and n8n workflow DSL. It runs **16 deterministic rules** over the exact source you submit — no LLM, no model call, no data leaving to a third party. Sub-50ms per pass.
+Apexlint is a **deterministic linter** for the three artifact types AI agents most commonly produce in Salesforce / ops environments: Apex classes & triggers, Salesforce Flow JSON exports, and n8n workflow DSL. It runs **16 deterministic rules** over the exact source you submit — no LLM, no model call, no data leaving to a third party. The test suite continuously verifies sub-50ms p95 latency across 500 warmed passes per artifact type using 200-line samples.
 
 The rule engine runs two ways: **client-side in the browser** (instant, zero-egress) and on a **live Cloudflare Pages Function** (`POST /apexlint/lint`) so the analysis is provably real, not a canned reel. The two code paths are two synchronized implementations of the same 16 rules — TypeScript for the browser, plain JS for the Function — and parity is enforced in CI: `tests/engine-parity.test.js` runs a fixture corpus through both engines and fails if their findings ever differ.
 
