@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { performance } from 'node:perf_hooks';
 
 import * as engine from '../functions/apexlint/lint.js';
 import {
@@ -219,6 +220,34 @@ for (const tab of ['apex', 'flow', 'n8n']) {
     assert.deepEqual(got, s.findings);
   });
 }
+
+test('200-line sample lint passes stay below 50ms at p95', (context) => {
+  const iterations = 500;
+  const warmups = 100;
+  const measurements = [];
+
+  for (const tab of ['apex', 'flow', 'n8n']) {
+    const sample = samples[tab].source;
+    const padding = Math.max(0, 200 - sample.split('\n').length);
+    const source = `${sample}${'\n'.repeat(padding)}`;
+
+    for (let index = 0; index < warmups; index++) runRulePack(tab, source);
+
+    const timings = [];
+    for (let index = 0; index < iterations; index++) {
+      const startedAt = performance.now();
+      runRulePack(tab, source);
+      timings.push(performance.now() - startedAt);
+    }
+
+    timings.sort((left, right) => left - right);
+    const p95 = timings[Math.ceil(iterations * 0.95) - 1];
+    assert.ok(p95 < 50, `${tab} p95 was ${p95.toFixed(3)}ms`);
+    measurements.push(`${tab}=${p95.toFixed(3)}ms`);
+  }
+
+  context.diagnostic(`p95 (${iterations} passes after ${warmups} warmups): ${measurements.join(', ')}`);
+});
 
 // ─── lint() entry: shape + validation ───────────────────────────────────────
 

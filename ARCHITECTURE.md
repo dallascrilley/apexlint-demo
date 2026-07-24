@@ -118,5 +118,5 @@ A production version would need:
 
 ## Performance
 
-- Lint pass: <50ms for samples up to 200 lines
+- Lint pass: <50ms p95 across 500 warmed passes per artifact type for 200-line samples; enforced by `tests/apexlint-lint.test.js`
 - Bundle: ~20 KB gzipped (Astro + app code, no external deps)
